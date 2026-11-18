@@ -9,6 +9,7 @@ const sameId = (a, b) => a && b && a.toString() === b.toString();
 // POST /api/rescues  (any logged-in user)
 export const createRescue = async (req, res) => {
   try {
+    console.log("1. reached controller");  
     const { category, species, description, urgency, address, lat, lng } = req.body;
 
     const hasCoords = lat !== undefined && lat !== "" && lng !== undefined && lng !== "";
@@ -25,6 +26,7 @@ export const createRescue = async (req, res) => {
     const images = await Promise.all(
       (req.files || []).map((f) => uploadToCloudinary(f.buffer, "pawcare/rescues"))
     );
+    console.log("2. images uploaded:", images.length); 
 
     const rescue = await RescueRequest.create({
       reportedBy: req.user._id,
@@ -32,6 +34,7 @@ export const createRescue = async (req, res) => {
       location: { type: "Point", coordinates: [longitude, latitude] },
       history: [{ status: "Reported", by: req.user._id, note: "Report submitted" }],
     });
+    console.log("3. saved to DB");
         // Flag a possible duplicate for staff: same animal, still open, within 300 m, in the last 24 hours
     try {
       const pattern = new RegExp("^" + String(species).trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$", "i");
