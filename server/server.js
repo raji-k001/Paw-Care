@@ -39,6 +39,11 @@ connectDB();
 const app = express();
 if (process.env.NODE_ENV === "production") app.set("trust proxy", 1); // behind Render's proxy
 
+app.use((req, res, next) => {
+  console.log(new Date().toISOString(), req.method, req.url);
+  next();
+});
+
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 app.use(cors({ origin: process.env.CLIENT_URL }));
 
