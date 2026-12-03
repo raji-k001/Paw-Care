@@ -25,6 +25,7 @@ import favoriteRoutes from "./routes/favoriteRoutes.js";
 import lostFoundRoutes from "./routes/lostFoundRoutes.js";
 import flagRoutes from "./routes/flagRoutes.js";
 import auditRoutes from "./routes/auditRoutes.js";
+import suitabilityRoutes from "./routes/suitabilityRoutes.js";
 
 dotenv.config();
 
@@ -95,6 +96,7 @@ app.use("/api/favorites", favoriteRoutes);
 app.use("/api/lostfound", lostFoundRoutes);
 app.use("/api/flags", flagRoutes);
 app.use("/api/audit", auditRoutes);
+app.use("/api/suitability", suitabilityRoutes);
 
 app.get("/health", (req, res) => res.json({ ok: true }));
 

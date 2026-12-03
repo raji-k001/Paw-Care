@@ -33,6 +33,9 @@ export default function PetDetails() {
     ["Gender", pet.gender], ["Size", pet.size], ["Color", pet.color],
     ["Location", pet.location], ["Vaccinated", pet.vaccinated ? "Yes" : "No"],
     ["Sterilized", pet.sterilized ? "Yes" : "No"],
+    ["Energy", pet.energy],
+    ["Good with children", pet.goodWithKids == null ? null : pet.goodWithKids ? "Yes" : "No"],
+    ["Good with other pets", pet.goodWithPets == null ? null : pet.goodWithPets ? "Yes" : "No"],
   ];
 
   return (

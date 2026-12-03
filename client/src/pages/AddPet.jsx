@@ -13,10 +13,11 @@ useEffect(() => {
   if (user.role === "admin") api.get("/shelters").then((res) => setShelters(res.data)).catch(() => {});
 }, [user.role]);
   const [form, setForm] = useState({
-    name: "", species: "dog", breed: "", age: "", gender: "unknown", size: "",
-    color: "", location: "", description: "", vaccinated: false, sterilized: false,
-    
-  });
+  name: "", species: "dog", breed: "", age: "", gender: "unknown", size: "",
+  color: "", location: "", description: "", vaccinated: false, sterilized: false,
+  energy: "", goodWithKids: "", goodWithPets: "",
+  shelterId: "",
+});
   const [images, setImages] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -63,6 +64,22 @@ useEffect(() => {
             <option value="rabbit">Rabbit</option>
             <option value="other">Other</option>
           </select>
+          <select name="energy" value={form.energy} onChange={update} className={input}>
+  <option value="">Energy level: not sure</option>
+  <option value="low">Low (calm)</option>
+  <option value="medium">Medium</option>
+  <option value="high">High (very active)</option>
+</select>
+<select name="goodWithKids" value={form.goodWithKids} onChange={update} className={input}>
+  <option value="">Good with children: not sure</option>
+  <option value="true">Yes</option>
+  <option value="false">No</option>
+</select>
+<select name="goodWithPets" value={form.goodWithPets} onChange={update} className={input}>
+  <option value="">Good with other pets: not sure</option>
+  <option value="true">Yes</option>
+  <option value="false">No</option>
+</select>
           <input name="breed" placeholder="Breed" value={form.breed} onChange={update} className={input} />
           <input name="age" type="number" min="0" step="0.5" placeholder="Age in years"
             value={form.age} onChange={update} className={input} />

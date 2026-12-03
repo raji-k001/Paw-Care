@@ -6,15 +6,15 @@ import Pet from "./models/Pet.js";
 import Movement from "./models/AnimalMovement.js";
 import SupplyItem from "./models/SupplyItem.js";
 import ShelterExpense from "./models/ShelterExpense.js";
-import Application from "./models/AdoptionApplication.js";
-import RescueRequest from "./models/RescueRequest.js";
+import Application from "./models/adoptionApplication.js";
+import RescueRequest from "./models/rescueRequest.js";
 import Campaign from "./models/Campaign.js";
 import Donation from "./models/Donation.js";
-import VolunteerProfile from "./models/VolunteerProfile.js";
-import VolunteerTask from "./models/VolunteerTask.js";
-import MedicalRecord from "./models/MedicalRecord.js";
-import Notification from "./models/Notification.js";
-import Certificate from "./models/Certificate.js";
+import VolunteerProfile from "./models/volunteerProfile.js";
+import VolunteerTask from "./models/volunteerTask.js";
+import MedicalRecord from "./models/medicalRecord.js";
+import Notification from "./models/notification.js";
+import Certificate from "./models/certificate.js";
 import LostFoundReport from "./models/LostFoundReport.js";
 import ContentFlag from "./models/ContentFlag.js";
 import AuditLog from "./models/AuditLog.js";
@@ -84,7 +84,22 @@ const create = async () => {
     owner: staff._id, reviewedBy: admin._id, reviewedAt: daysAgo(160),
   });
   await User.updateOne({ _id: staff._id }, { shelter: shelter._id });
-
+ 
+    // Fake traits for the demo pets
+  const TRAITS = {
+    Bruno: { energy: "high", goodWithKids: true, goodWithPets: true },
+    Luna: { energy: "low", goodWithKids: true, goodWithPets: false },
+    Simba: { energy: "medium", goodWithKids: true, goodWithPets: true },
+    Rocky: { energy: "medium", goodWithKids: true, goodWithPets: true },
+    Mitti: { energy: "medium", goodWithKids: true, goodWithPets: true },
+    Coco: { energy: "low", goodWithKids: false, goodWithPets: true },
+    Tara: { energy: "medium", goodWithKids: true, goodWithPets: true },
+    Kitty: { energy: "low", goodWithKids: true, goodWithPets: false },
+    Zorro: { energy: "high", goodWithKids: false, goodWithPets: false },
+    Pappu: { energy: "medium", goodWithPets: false },
+    Moti: { energy: "medium", goodWithKids: true, goodWithPets: true },
+    Bella: { energy: "low", goodWithKids: true, goodWithPets: true },
+  };
   // Pets: the last two are already adopted
   const PETS = [
     ["Bruno", "dog", "Labrador", 2, "male", "large", "golden", true],
@@ -100,9 +115,10 @@ const create = async () => {
     ["Moti", "dog", "Indie", 2, "male", "medium", "white", true],
     ["Bella", "cat", "Indie", 3, "female", "small", "grey", true],
   ];
-  const pets = await Pet.create(
+    const pets = await Pet.create(
     PETS.map(([name, species, breed, age, gender, size, color, vaccinated], i) => ({
       name, species, breed, age, gender, size, color, vaccinated,
+      ...TRAITS[name],
       location: "Chennai",
       description: `${name} is a friendly ${species} looking for a loving home.`,
       shelter: shelter._id, addedBy: staff._id,
