@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import { useAuth } from "../context/AuthContext";
 import NotificationBell from "./NotificationBell";
-import LanguageSwitcher from "./LanguageSwitcher";
 
 const link = "hover:text-orange-600";
 
@@ -42,7 +40,6 @@ function Dropdown({ label, items, align = "left", children }) {
 }
 
 export default function Navbar() {
-  const { t } = useTranslation();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -60,61 +57,60 @@ export default function Navbar() {
 
   const accountItems = user
     ? [
-        { to: "/my-applications", label: t("nav.myApplications") },
-        { to: "/favorites", label: t("nav.favorites") },
-        { to: "/my-donations", label: t("nav.myDonations") },
-        { to: "/rescues/mine", label: t("nav.myRescueReports") },
+        { to: "/my-applications", label: "My Applications" },
+        { to: "/favorites", label: "Favorites" },
+        { to: "/my-donations", label: "My Donations" },
+        { to: "/rescues/mine", label: "My Rescue Reports" },
         ...(["volunteer", "shelter_staff", "admin"].includes(role)
-          ? [{ to: "/rescues/assigned", label: t("nav.myRescueCases") }]
+          ? [{ to: "/rescues/assigned", label: "My Rescue Cases" }]
           : []),
         ...(role === "volunteer"
-          ? [{ to: "/volunteer", label: t("nav.volunteerHub") }, { to: "/volunteer/tasks", label: t("nav.myShifts") }]
+          ? [{ to: "/volunteer", label: "Volunteer Hub" }, { to: "/volunteer/tasks", label: "My Shifts" }]
           : []),
-        ...(!["veterinarian", "admin"].includes(role) ? [{ to: "/shelter", label: t("nav.myShelter") }] : []),
+        ...(!["veterinarian", "admin"].includes(role) ? [{ to: "/shelter", label: "My Shelter" }] : []),
       ]
     : [];
 
   const staffItems = [
     ...(isStaff
       ? [
-          { to: "/staff/pets/new", label: t("nav.addPet") },
-          { to: "/staff/applications", label: t("nav.reviewApplications") },
-          { to: "/rescues", label: t("nav.rescueCases") },
-          { to: "/staff/volunteers", label: t("nav.volunteers") },
-          { to: "/staff/tasks", label: t("nav.volunteerTasks") },
-          { to: "/campaigns/new", label: t("nav.newCampaign") },
+          { to: "/staff/pets/new", label: "Add Pet" },
+          { to: "/staff/applications", label: "Review Applications" },
+          { to: "/rescues", label: "Rescue Cases" },
+          { to: "/staff/volunteers", label: "Volunteers" },
+          { to: "/staff/tasks", label: "Volunteer Tasks" },
+          { to: "/campaigns/new", label: "New Campaign" },
         ]
       : []),
     ...(["shelter_staff", "veterinarian", "admin"].includes(role)
-      ? [{ to: "/medical", label: t("nav.medicalRecords") }]
+      ? [{ to: "/medical", label: "Medical Records" }]
       : []),
   ];
 
   const adminItems =
     role === "admin"
       ? [
-          { to: "/admin/dashboard", label: t("nav.dashboard") },
-          { to: "/admin/shelters", label: t("nav.manageShelters") },
-          { to: "/admin/certificates", label: t("nav.certificates") },
-          { to: "/admin/reports", label: t("nav.reportedListings") },
-          { to: "/admin/audit", label: t("nav.auditLog") },
+          { to: "/admin/dashboard", label: "Dashboard" },
+          { to: "/admin/shelters", label: "Manage Shelters" },
+          { to: "/admin/certificates", label: "Certificates" },
+          { to: "/admin/reports", label: "Reported Listings" },
+          { to: "/admin/audit", label: "Audit Log" },
         ]
       : [];
 
   const mainLinks = [
-    { to: "/", label: t("nav.findPet") },
-    { to: "/match", label: t("nav.findMatch") },
-    { to: "/shelters", label: t("nav.shelters") },
-    { to: "/lostfound", label: t("nav.lostFound") },
-    { to: "/campaigns", label: t("nav.donate") },
+    { to: "/", label: "Find a Pet" },
+    { to: "/shelters", label: "Shelters" },
+    { to: "/lostfound", label: "Lost & Found" },
+    { to: "/campaigns", label: "Donate" },
   ];
 
   const groups = [
-    { label: role === "veterinarian" ? t("nav.vetTools") : t("nav.staff"), items: staffItems },
-    { label: t("nav.admin"), items: adminItems },
+    { label: role === "veterinarian" ? "Vet tools" : "Staff", items: staffItems },
+    { label: "Admin", items: adminItems },
   ].filter((g) => g.items.length > 0);
 
-  const roleText = role ? t(`roles.${role}`) : "";
+  const roleText = role ? role.replace("_", " ") : "";
 
   return (
     <nav className="bg-white shadow print:hidden">
@@ -126,28 +122,27 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             {mainLinks.map((l) => <Link key={l.to} to={l.to} className={link}>{l.label}</Link>)}
             {user && (
-              <Link to="/rescues/new" className="font-medium text-red-600 hover:text-red-700">{t("nav.reportRescue")}</Link>
+              <Link to="/rescues/new" className="font-medium text-red-600 hover:text-red-700">Report Rescue</Link>
             )}
-            {groups.map((g) => <Dropdown key={g.items[0].to} label={g.label} items={g.items} />)}
+            {groups.map((g) => <Dropdown key={g.label} label={g.label} items={g.items} />)}
           </div>
 
           <div className="flex items-center gap-4">
-            <LanguageSwitcher />
             {user ? (
               <>
                 <NotificationBell />
                 <Dropdown label={`${user.name} (${roleText})`} items={accountItems} align="right">
                   <button onClick={handleLogout}
                     className="block w-full border-t px-4 py-2 text-left text-sm text-red-600 hover:bg-orange-50">
-                    {t("nav.logout")}
+                    Logout
                   </button>
                 </Dropdown>
               </>
             ) : (
               <>
-                <Link to="/login" className={link}>{t("nav.login")}</Link>
+                <Link to="/login" className={link}>Login</Link>
                 <Link to="/register" className="rounded bg-orange-600 px-3 py-1 text-white hover:bg-orange-700">
-                  {t("nav.register")}
+                  Register
                 </Link>
               </>
             )}
@@ -156,7 +151,6 @@ export default function Navbar() {
 
         {/* Mobile */}
         <div className="flex items-center gap-3 md:hidden">
-          <LanguageSwitcher />
           {user && <NotificationBell />}
           <button onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu" className="text-2xl">
             {mobileOpen ? "✕" : "☰"}
@@ -168,7 +162,7 @@ export default function Navbar() {
         <div className="space-y-4 border-t px-4 py-4 text-sm md:hidden">
           <div className="flex flex-col gap-2">
             {mainLinks.map((l) => <Link key={l.to} to={l.to}>{l.label}</Link>)}
-            {user && <Link to="/rescues/new" className="font-medium text-red-600">{t("nav.reportRescue")}</Link>}
+            {user && <Link to="/rescues/new" className="font-medium text-red-600">Report Rescue</Link>}
           </div>
           {user && accountItems.length > 0 && (
             <div className="flex flex-col gap-2">
@@ -177,17 +171,17 @@ export default function Navbar() {
             </div>
           )}
           {groups.map((g) => (
-            <div key={g.items[0].to} className="flex flex-col gap-2">
+            <div key={g.label} className="flex flex-col gap-2">
               <p className="text-xs font-semibold uppercase text-gray-400">{g.label}</p>
               {g.items.map((l) => <Link key={l.to} to={l.to}>{l.label}</Link>)}
             </div>
           ))}
           {user ? (
-            <button onClick={handleLogout} className="text-red-600">{t("nav.logout")}</button>
+            <button onClick={handleLogout} className="text-red-600">Logout</button>
           ) : (
             <div className="flex gap-4">
-              <Link to="/login">{t("nav.login")}</Link>
-              <Link to="/register" className="font-medium text-orange-600">{t("nav.register")}</Link>
+              <Link to="/login">Login</Link>
+              <Link to="/register" className="font-medium text-orange-600">Register</Link>
             </div>
           )}
         </div>

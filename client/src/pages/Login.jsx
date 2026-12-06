@@ -1,10 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
-  const { t } = useTranslation();
   const { login } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ email: "", password: "" });
@@ -19,7 +17,7 @@ export default function Login() {
       await login(form.email, form.password);
       navigate("/");
     } catch (err) {
-      setError(err.response?.data?.message || t("auth.loginFailed"));
+      setError(err.response?.data?.message || "Login failed");
     } finally {
       setLoading(false);
     }
@@ -27,25 +25,25 @@ export default function Login() {
 
   return (
     <div className="mx-auto mt-10 max-w-sm rounded-lg bg-white p-6 shadow">
-      <h1 className="mb-4 text-2xl font-bold">{t("auth.loginTitle")}</h1>
+      <h1 className="mb-4 text-2xl font-bold">Login</h1>
       {error && <p className="mb-3 rounded bg-red-100 p-2 text-sm text-red-700">{error}</p>}
       <form onSubmit={handleSubmit} className="space-y-3">
-        <input type="email" required autoComplete="username" placeholder={t("auth.email")} value={form.email}
+        <input id="email" required name="email" type="email" placeholder="Email" autoComplete="username" value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })}
           className="w-full rounded border border-gray-300 px-3 py-2" />
-        <input type="password" required autoComplete="current-password" placeholder={t("auth.password")}
-          value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })}
+        <input id="password" required  name="password" type="password" placeholder="Password" autoComplete="current-password" value={form.password}
+          onChange={(e) => setForm({ ...form, password: e.target.value })}
           className="w-full rounded border border-gray-300 px-3 py-2" />
         <button disabled={loading}
           className="w-full rounded bg-orange-600 py-2 text-white hover:bg-orange-700 disabled:opacity-50">
-          {loading ? t("auth.loggingIn") : t("auth.loginTitle")}
+          {loading ? "Logging in..." : "Login"}
         </button>
         <Link to="/forgot-password" className="block text-right text-sm text-orange-600">
-          {t("auth.forgot")}
-        </Link>
+  Forgot password?
+</Link>
       </form>
       <p className="mt-4 text-sm text-gray-500">
-        {t("auth.newHere")} <Link to="/register" className="text-orange-600">{t("auth.createAccount")}</Link>
+        New here? <Link to="/register" className="text-orange-600">Create an account</Link>
       </p>
     </div>
   );

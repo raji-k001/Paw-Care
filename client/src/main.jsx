@@ -6,7 +6,7 @@ import { FavoritesProvider } from "./context/FavoritesContext";
 import { CompareProvider } from "./context/CompareContext";
 import App from "./App";
 import "./index.css";
-import "./i18n";
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
