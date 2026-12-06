@@ -41,9 +41,11 @@ export default function ReportRescue() {
 
       const res = await api.post("/rescues", data);
       navigate(`/rescues/${res.data._id}`);
-    } catch (err) {
-      setError(err.response?.data?.message || "Could not submit the report");
-    } finally {
+   } catch (err) {
+  console.error("Rescue submit failed:", err);
+  const code = err.response?.status || err.code || err.message;
+  setError(err.response?.data?.message || `Could not submit the report (${code})`);
+} finally {
       setLoading(false);
     }
   };
