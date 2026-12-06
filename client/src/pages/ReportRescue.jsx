@@ -63,7 +63,7 @@ export default function ReportRescue() {
             <option value="abandoned">Abandoned</option>
             <option value="other">Other</option>
           </select>
-          <input name="species" required placeholder="Animal (dog, cat...) *"
+          <input name="species" autoComplete="off" required placeholder="Animal (dog, cat...) *"
             value={form.species} onChange={update} className={input} />
           <select name="urgency" value={form.urgency} onChange={update} className={input}>
             <option value="Low">Urgency: Low</option>
@@ -73,11 +73,11 @@ export default function ReportRescue() {
           </select>
         </div>
 
-        <textarea name="description" required rows="3" maxLength="1000"
+        <textarea name="description" autoComplete="off"  required rows="3" maxLength="1000"
           placeholder="Describe the animal's condition *" value={form.description}
           onChange={update} className={input} />
 
-        <input name="address" placeholder="Landmark or address (optional)"
+        <input name="address" autoComplete="off" placeholder="Landmark or address (optional)"
           value={form.address} onChange={update} className={input} />
 
         <div>
